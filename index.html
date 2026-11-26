@@ -20,6 +20,7 @@
     --placeholder-2:#dcdcdc;
     --placeholder-3:#e3e3e3;
     --gutter:56px;
+    --maxw:1440px;
   }
 
   *{box-sizing:border-box}
@@ -221,6 +222,15 @@
     gap:16px;flex-wrap:wrap;font-size:11px;color:#999;
   }
   .footer-bottom__links{display:flex;gap:20px;flex-wrap:wrap}
+
+  /* ---------- Plafond de largeur sur grands écrans ---------- */
+  /* Les fonds restent pleine largeur ; le contenu est centré et borné à --maxw. */
+  .site-header,
+  .hero,
+  .section,
+  .site-footer{
+    padding-inline:max(var(--gutter), calc((100% - var(--maxw)) / 2));
+  }
 
   /* ---------- Responsive ---------- */
   @media (max-width:1024px){
