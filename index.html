@@ -28,6 +28,7 @@
   body{
     margin:0;
     font-family:Inter,system-ui,-apple-system,sans-serif;
+    font-size:16px;
     color:var(--ink);
     background:var(--surface);
     line-height:1.5;
@@ -69,12 +70,12 @@
   .nav-toggle span{width:22px;height:2px;background:var(--ink);display:block}
 
   /* ---------- Hero ---------- */
-  .hero{background:var(--placeholder);padding:96px var(--gutter) 40px;position:relative}
+  .hero{background:var(--placeholder);padding:96px var(--gutter) 40px;position:relative;min-height:85vh;display:flex;flex-direction:column;justify-content:center}
   .hero__inner{max-width:620px;display:flex;flex-direction:column;gap:20px}
   .hero h1{font-size:48px;line-height:1.1;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}
   .hero p{font-size:15px;color:var(--ink-soft)}
   .hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-  .hero__caption{text-align:right;font-size:10px;color:var(--muted);margin-top:48px}
+  .hero__caption{text-align:right;font-size:10px;color:var(--muted);margin-top:auto;padding-top:48px}
 
   /* ---------- Section head ---------- */
   .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
