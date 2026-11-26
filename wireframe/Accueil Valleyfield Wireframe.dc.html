@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#ecebea;font-family:Inter,system-ui,sans-serif;color:#111}a{color:#111;text-decoration:underline}a:hover{color:#555}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 Inter,system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 Inter,system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 Inter,system-ui,sans-serif;color:rgba(0,0,0,.5)}</style></helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Page d'accueil — deux structures</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Classique — suit l'outline section par section</div>
+<div class="dv-card" style="width:1280px;font-family:Inter,sans-serif">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:32px;padding:20px 56px;border-bottom:1px solid #e5e5e5">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:50%;background:#d9d9d9"></div><div style="font-size:15px;font-weight:600;line-height:1.15">Tourisme<br>Valleyfield</div></div>
+<nav style="display:flex;gap:28px;font-size:13px;font-weight:500"><span>Quoi faire</span><span>Événements</span><span>Où dormir</span><span>Où manger</span><span>Planifier</span></nav>
+<div style="display:flex;align-items:center;gap:8px;border:1px solid #cfcfcf;border-radius:999px;padding:8px 14px;width:200px;font-size:12px;color:#888"><div style="width:12px;height:12px;border:1.5px solid #888;border-radius:50%"></div>Rechercher</div>
+</header>
+
+<section style="background:#d9d9d9;padding:96px 56px 40px;position:relative">
+<div style="max-width:620px;display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font-size:48px;line-height:1.1;font-weight:500;letter-spacing:-.02em;text-wrap:pretty">Proposition de valeur de la destination en une phrase forte</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#333">Sous-titre qui précise l'expérience : nautisme, festivals, nature et patrimoine.</p>
+<div style="display:flex;gap:12px;margin-top:8px"><span style="background:#111;color:#fff;font-size:13px;font-weight:500;padding:12px 20px;border-radius:2px">Planifier mon séjour →</span><span style="background:#fff;font-size:13px;font-weight:500;padding:12px 20px;border-radius:2px">Voir les événements</span></div>
+</div>
+<div style="text-align:right;font-size:10px;color:#666;margin-top:48px">photo / vidéo plein écran</div>
+</section>
+
+<section style="padding:80px 56px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.01em">Les incontournables</h2><span style="font-size:13px;text-decoration:underline">Tout explorer →</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<sc-for list="{{ musts }}" as="m" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:4/5;background:#e3e3e3"></div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#666">{{ m.cat }}</div><div style="font-size:16px;font-weight:500">{{ m.title }}</div></div></sc-for>
+</div>
+</section>
+
+<section style="background:#f4f4f4;padding:80px 56px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:28px;font-weight:500">Calendrier des événements</h2><p style="margin:0;font-size:14px;color:#555">Les 6 prochains événements</p></div><div style="display:flex;gap:10px;align-items:center"><span style="font-size:13px;text-decoration:underline;margin-right:12px">Tous les événements →</span><div style="width:36px;height:36px;border:1px solid #111;border-radius:50%;display:grid;place-items:center">←</div><div style="width:36px;height:36px;border:1px solid #111;border-radius:50%;display:grid;place-items:center">→</div></div></div>
+<div style="display:flex;gap:20px;overflow:hidden;margin-right:-56px">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="6"><div style="flex:none;width:280px;background:#fff;display:flex;flex-direction:column"><div style="height:170px;background:#dcdcdc;position:relative"><div style="position:absolute;top:12px;left:12px;background:#111;color:#fff;padding:6px 10px;text-align:center;line-height:1.1"><div style="font-size:18px;font-weight:600">{{ e.day }}</div><div style="font-size:10px;text-transform:uppercase">{{ e.month }}</div></div></div><div style="padding:16px;display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:500">{{ e.title }}</div><div style="font-size:12px;color:#666">{{ e.place }}</div></div></div></sc-for>
+</div>
+</section>
+
+<section style="padding:80px 56px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-size:28px;font-weight:500">Liens rapides</h2>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="6"><div style="border:1px solid #d5d5d5;padding:24px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:28px"><div style="width:32px;height:32px;background:#d9d9d9;border-radius:4px"></div><div style="display:flex;justify-content:space-between;width:100%;font-size:14px;font-weight:500"><span>{{ q }}</span><span>→</span></div></div></sc-for>
+</div>
+</section>
+
+<section style="background:#f4f4f4;padding:80px 56px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:28px;font-weight:500">Visitez Valleyfield</h2><p style="margin:0;font-size:14px;color:#555;max-width:520px">Courte introduction pour orienter le visiteur vers les ressources de planification.</p></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<sc-for list="{{ visit }}" as="v" hint-placeholder-count="3"><div style="background:#fff;display:flex;flex-direction:column"><div style="height:220px;background:#dcdcdc"></div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:20px;font-weight:500">{{ v.title }}</div><div style="font-size:13px;line-height:1.5;color:#555">{{ v.desc }}</div><span style="align-self:flex-start;margin-top:8px;background:#111;color:#fff;font-size:12px;padding:10px 16px">{{ v.cta }} →</span></div></div></sc-for>
+</div>
+</section>
+
+<footer style="background:#111;color:#fff;padding:64px 56px 28px;display:flex;flex-direction:column;gap:48px">
+<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.6;color:#ccc"><div style="display:flex;align-items:center;gap:10px;color:#fff"><div style="width:32px;height:32px;border-radius:50%;background:#555"></div><span style="font-weight:600">Tourisme Valleyfield</span></div><span>Adresse du bureau d'accueil<br>Salaberry-de-Valleyfield, QC<br>000 000-0000<br>info@courriel.ca</span></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#ccc"><span style="color:#fff;font-weight:600;margin-bottom:4px">Pages populaires</span><span>Événements</span><span>Hébergement</span><span>Restaurants</span><span>Itinéraires</span><span>Blogue</span></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#ccc"><span style="color:#fff;font-weight:600;margin-bottom:4px">Suivez-nous</span><div style="display:flex;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:#444"></div><div style="width:32px;height:32px;border-radius:50%;background:#444"></div><div style="width:32px;height:32px;border-radius:50%;background:#444"></div><div style="width:32px;height:32px;border-radius:50%;background:#444"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600">Infolettre</span><span style="font-size:13px;color:#ccc;line-height:1.5">Recevez les nouveautés et événements.</span><div style="display:flex"><div style="flex:1;border:1px solid #555;padding:11px 12px;font-size:12px;color:#888">Votre courriel</div><span style="background:#fff;color:#111;font-size:12px;font-weight:500;padding:11px 16px">S'inscrire</span></div></div>
+</div>
+<div style="border-top:1px solid #333;padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:#999"><span>© 2026 Tourisme Valleyfield</span><div style="display:flex;gap:20px"><span>Politique de confidentialité</span><span>Conditions d'utilisation</span></div></div>
+</footer>
+</div></div>
+
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Éditorial — recherche dans le hero, mosaïque, liste d'événements</div>
+<div class="dv-card" style="width:1280px;font-family:Inter,sans-serif">
+
+<header style="display:flex;align-items:center;gap:40px;padding:18px 56px;background:#111;color:#fff">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:#666"></div><span style="font-size:15px;font-weight:600">Tourisme Valleyfield</span></div>
+<nav style="display:flex;gap:26px;font-size:13px;flex:1"><span>Quoi faire</span><span>Événements</span><span>Séjourner</span><span>Planifier</span></nav>
+<div style="display:flex;gap:16px;align-items:center;font-size:12px"><div style="width:16px;height:16px;border:1.5px solid #fff;border-radius:50%"></div><span>FR | EN</span></div>
+</header>
+
+<section style="display:grid;grid-template-columns:1fr 1fr;min-height:520px">
+<div style="padding:72px 56px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#666">Salaberry-de-Valleyfield</div>
+<h1 style="margin:0;font-size:52px;line-height:1.05;font-weight:600;letter-spacing:-.025em;text-wrap:pretty">Proposition de valeur de la destination</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#444;max-width:440px">Sous-titre qui précise l'expérience offerte aux visiteurs.</p>
+<div style="display:flex;border:1px solid #111;margin-top:8px"><div style="flex:1;padding:14px 16px;font-size:13px;color:#888">Que cherchez-vous ? Activité, restaurant, hébergement…</div><span style="background:#111;color:#fff;font-size:13px;font-weight:500;padding:14px 22px">Rechercher</span></div>
+<span style="font-size:13px;text-decoration:underline">ou planifier mon séjour →</span>
+</div>
+<div style="background:#d9d9d9;display:flex;align-items:flex-end;justify-content:flex-end;padding:16px;font-size:10px;color:#666">photo / vidéo</div>
+</section>
+
+<section style="padding:80px 56px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><h2 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em">Les incontournables</h2><div style="display:flex;gap:8px;font-size:12px"><span style="background:#111;color:#fff;padding:7px 14px;border-radius:999px">Tout</span><span style="border:1px solid #ccc;padding:7px 14px;border-radius:999px">Attraits</span><span style="border:1px solid #ccc;padding:7px 14px;border-radius:999px">Activités</span><span style="border:1px solid #ccc;padding:7px 14px;border-radius:999px">Entreprises</span><span style="border:1px solid #ccc;padding:7px 14px;border-radius:999px">Hébergements</span></div></div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px">
+<div style="grid-row:span 2;background:#dcdcdc;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;gap:6px"><span style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#555">Attrait vedette</span><span style="font-size:24px;font-weight:600">Nom de l'attrait</span></div>
+<sc-for list="{{ musts }}" as="m" hint-placeholder-count="4"><div style="background:#e8e8e8;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;gap:4px"><span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#666">{{ m.cat }}</span><span style="font-size:15px;font-weight:600">{{ m.title }}</span></div></sc-for>
+</div>
+</section>
+
+<section style="background:#111;color:#fff;padding:80px 56px;display:grid;grid-template-columns:320px 1fr;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em">Calendrier des événements</h2><p style="margin:0;font-size:14px;line-height:1.5;color:#bbb">Les 6 prochains événements à Valleyfield.</p><span style="align-self:flex-start;background:#fff;color:#111;font-size:13px;font-weight:500;padding:12px 18px;margin-top:8px">Tous les événements →</span><div style="display:flex;gap:10px;margin-top:auto"><div style="width:36px;height:36px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center">←</div><div style="width:36px;height:36px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center">→</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#333;border:1px solid #333">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="6"><div style="background:#111;padding:20px;display:flex;gap:16px"><div style="flex:none;width:52px;text-align:center;border-right:1px solid #333;padding-right:14px"><div style="font-size:26px;font-weight:600;line-height:1">{{ e.day }}</div><div style="font-size:10px;text-transform:uppercase;color:#aaa;margin-top:4px">{{ e.month }}</div></div><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:14px;font-weight:500">{{ e.title }}</span><span style="font-size:12px;color:#999">{{ e.place }}</span></div></div></sc-for>
+</div>
+</section>
+
+<section style="padding:40px 56px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:32px">
+<span style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#666;flex:none">Liens rapides</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="6"><span style="border:1px solid #111;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:500">{{ q }} ↗</span></sc-for>
+</div>
+</section>
+
+<section style="padding:80px 56px;display:flex;flex-direction:column;gap:48px">
+<h2 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em">Visitez Valleyfield</h2>
+<sc-for list="{{ visit }}" as="v" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:80px 1fr 1.3fr;gap:32px;align-items:center;border-top:1px solid #111;padding-top:28px"><span style="font-size:13px;color:#666">{{ v.num }}</span><div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:24px;font-weight:600">{{ v.title }}</span><span style="font-size:14px;line-height:1.5;color:#555;max-width:380px">{{ v.desc }}</span><span style="font-size:13px;text-decoration:underline">{{ v.cta }} →</span></div><div style="height:200px;background:#e3e3e3"></div></div></sc-for>
+</section>
+
+<footer style="background:#f4f4f4;padding:64px 56px 28px;display:flex;flex-direction:column;gap:48px">
+<div style="background:#111;color:#fff;padding:32px 40px;display:flex;justify-content:space-between;align-items:center;gap:32px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:22px;font-weight:600">Infolettre</span><span style="font-size:13px;color:#bbb">Nouveautés et événements, une fois par mois.</span></div><div style="display:flex;width:440px"><div style="flex:1;border:1px solid #555;padding:12px;font-size:12px;color:#888">Votre courriel</div><span style="background:#fff;color:#111;font-size:12px;font-weight:500;padding:12px 18px">S'inscrire</span></div></div>
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;font-size:13px">
+<div style="display:flex;flex-direction:column;gap:12px;line-height:1.6;color:#444"><span style="font-weight:600;color:#111">Tourisme Valleyfield</span><span>Adresse du bureau d'accueil<br>Salaberry-de-Valleyfield, QC<br>000 000-0000 · info@courriel.ca</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#444"><span style="grid-column:span 2;font-weight:600;color:#111">Pages populaires</span><span>Événements</span><span>Hébergement</span><span>Restaurants</span><span>Itinéraires</span><span>Guide</span><span>Blogue</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-weight:600">Réseaux sociaux</span><div style="display:flex;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:#d0d0d0"></div><div style="width:32px;height:32px;border-radius:50%;background:#d0d0d0"></div><div style="width:32px;height:32px;border-radius:50%;background:#d0d0d0"></div><div style="width:32px;height:32px;border-radius:50%;background:#d0d0d0"></div></div></div>
+</div>
+<div style="border-top:1px solid #d0d0d0;padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:#666"><span>© 2026 Tourisme Valleyfield</span><div style="display:flex;gap:20px"><span>Politique de confidentialité</span><span>Conditions d'utilisation</span></div></div>
+</footer>
+</div></div>
+
+</div>
+<p class="dv-next">Ensuite : « hero de <a class="dv-oid" href="#1b">1b</a> dans <a class="dv-oid" href="#1a">1a</a> » · « version mobile de <a class="dv-oid" href="#1a">1a</a> » · « autres pistes pour les incontournables »</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      musts: [
+        { cat: 'Attrait', title: "Nom de l'attrait" },
+        { cat: 'Activité', title: "Nom de l'activité" },
+        { cat: 'Entreprise', title: "Nom de l'entreprise" },
+        { cat: 'Hébergement', title: "Nom de l'hébergement" }
+      ],
+      events: [1,2,3,4,5,6].map(i => ({ day: String(i * 4 + 2).padStart(2, '0'), month: i < 4 ? 'déc' : 'jan', title: "Nom de l'événement " + i, place: 'Lieu · Heure' })),
+      quick: ['Boutiques en ligne', 'Réservations', 'Parcours', 'Hébergement', 'Restaurants', 'Attractions'],
+      visit: [
+        { num: '01', title: 'Itinéraires', desc: 'Parcours suggérés selon la durée du séjour et les intérêts.', cta: 'Voir les itinéraires' },
+        { num: '02', title: 'Guide et répertoire', desc: 'Répertoire des entreprises et guide touristique à consulter ou télécharger.', cta: 'Consulter le guide' },
+        { num: '03', title: 'Blogue', desc: 'Articles, inspirations et nouvelles de la région.', cta: 'Lire le blogue' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
